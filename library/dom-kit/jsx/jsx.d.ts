@@ -33,6 +33,8 @@
 
 // Note: We also allow `null` as a valid value because Svelte treats this the same as `undefined`
 
+import type { Children } from '../create-node'
+
 export namespace JSX {
   export interface IntrinsicElements extends HTMLElements {}
 }
@@ -920,6 +922,7 @@ export interface SvelteMediaTimeRange {
 }
 
 export interface SVGAttributes<T extends EventTarget> extends AriaAttributes {
+  children?: Children
   // Attributes which also defined in HTMLAttributes
   className?: string | undefined | null
   class?: string | undefined | null

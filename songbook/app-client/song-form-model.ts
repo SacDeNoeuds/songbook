@@ -1,7 +1,7 @@
 import { Signal } from '@std/signal'
 import type { x } from 'unhoax'
 import { Song } from '../entities/song'
-import type { SongbookIndexedDbStore } from './store'
+import type { SongbookStore } from './store'
 
 export type SongFormModel = {
   values: {
@@ -15,7 +15,7 @@ export type SongFormModel = {
 }
 
 type Deps = {
-  store: SongbookIndexedDbStore
+  store: SongbookStore
   onDone?: () => void
   song?: Song
 }
