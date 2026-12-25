@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { UserConfig } from 'vite'
+import type { Plugin, UserConfig } from 'vite'
 import { analyzer } from 'vite-bundle-analyzer'
 import { VitePWA } from 'vite-plugin-pwa'
 import tsconfigPaths from 'vite-tsconfig-paths'
@@ -7,6 +7,37 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 const env = process.env.NODE_ENV || 'development'
 console.debug(`Building app for env "${env}"`)
 const { config: appConfig } = await import(`./config.${env}.ts`)
+
+const fontPreloads = (): Plugin => {
+  let base = '/'
+
+  return {
+    name: 'font-preloads',
+    apply: 'build',
+    configResolved({ base: resolvedBase }) {
+      base = resolvedBase.endsWith('/') ? resolvedBase : `${resolvedBase}/`
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, ctx) => ({
+        html,
+        tags: Object.keys(ctx.bundle ?? {})
+          .filter(file => file.endsWith('.ttf'))
+          .map(file => ({
+            tag: 'link',
+            injectTo: 'head',
+            attrs: {
+              rel: 'preload',
+              href: `${base}${file}`,
+              as: 'font',
+              type: 'font/ttf',
+              crossorigin: 'anonymous',
+            },
+          })),
+      }),
+    },
+  }
+}
 
 const config: UserConfig = {
   publicDir: './assets',
@@ -22,6 +53,7 @@ const config: UserConfig = {
   worker: { format: 'es' },
 
   plugins: [
+    fontPreloads(),
     tsconfigPaths({
       root: path.resolve(__dirname, '..'),
       projects: ['./tsconfig.json'],
