@@ -2,12 +2,14 @@
   font-family: 'Abril Fatface';
   font-style: normal;
   font-weight: 400;
+  font-display: swap;
   src: url('../../design/fonts/AbrilFatface-Regular.ttf') format('truetype');
 }
 @font-face {
   font-family: 'Barlow';
   font-style: normal;
   font-weight: 400;
+  font-display: swap;
   src: url('../../design/fonts/Barlow-Regular.ttf') format('truetype');
 }
 
